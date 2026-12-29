@@ -1,0 +1,11 @@
+/* base.css : sirf base ka style */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+a{color:inherit}
+
+.ico{width:18px;height:18px;display:inline-block;flex:none;vertical-align:middle}
+.ico-sm{width:15px;height:15px}
+.ico-lg{width:22px;height:22px}

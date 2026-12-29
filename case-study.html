@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="red">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kababish Case Study: Food Ordering Website by miaoxii</title>
+<meta name="description" content="How miaoxii designed and built Kababish, a food ordering website: the problem, key decisions, code structure and limits.">
+<meta name="author" content="miaoxii">
+<link rel="canonical" href="https://kababish.vercel.app/case-study.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kababish Case Study: Food Ordering Website by miaoxii">
+<meta property="og:description" content="How miaoxii designed and built Kababish, a food ordering website: the problem, key decisions, code structure and limits.">
+<meta property="og:url" content="https://kababish.vercel.app/case-study.html">
+<meta property="og:image" content="https://kababish.vercel.app/assets/images/og-image.png">
+<link rel="icon" href="/assets/svg/ic-logo.svg">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/case-study.css">
+</head>
+<body>
+<main>
+<a href="/">Back to Kababish</a>
+<h1>Kababish: designing a simpler way to order food</h1>
+<p>Design and development by <a href="https://miaoxii.vercel.app" rel="author">miaoxii</a></p>
+<h2>Overview</h2>
+<p>Kababish is a front-end food ordering experience for a grill and fast food brand. A visitor chooses delivery or pick-up, browses the menu, customises a dish and checks out. I built it with HTML, CSS and plain JavaScript modules, with no framework.</p>
+<h2>The problem</h2>
+<p>Ordering food online should feel quick, but small things get in the way: hunting through a long menu, losing track of add-ons, or not knowing the total until the end. My goal was one clear path from location to checkout.</p>
+<h2>Finding food fast</h2>
+<p>The menu is grouped into categories and backed by search, so someone who already knows what they want does not have to scroll for it.</p>
+<h2>Same dish, different choices</h2>
+<p>A burger with extra cheese is not the same order as a plain one. Every cart line is identified by the item, size, add-ons and note, so only identical choices stack together.</p>
+<h2>When location fails</h2>
+<p>People block location access, and detection is not always right. I treat it as a shortcut only. Choosing a city and area by hand always works.</p>
+<h2>Sharing a single dish</h2>
+<p>Each item has its own link, so a friend who opens it lands directly on that dish instead of the top of the menu.</p>
+<h2>Making the code easy to live with</h2>
+<p>The project began as one large HTML file. I split it by job: styles in <code>css/</code>, features in <code>js/features/</code>, and one small file per menu item. Changing a price now means opening one file.</p>
+<h2>Limits and next steps</h2>
+<p>This is a demo. Payments, orders and complaints are simulated. A production version would need a backend, real payment handling and server-rendered item pages for better search results and link previews.</p>
+<p>See more of my work at <a href="https://miaoxii.vercel.app">miaoxii.vercel.app</a>.</p>
+</main>
+</body>
+</html>

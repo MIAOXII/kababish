@@ -1,0 +1,16 @@
+/* receipt.css : sirf receipt ka style */
+/* Post-order Receipt View */
+.receipt-box{text-align:left;padding:6px 0 12px}
+.receipt-top{text-align:center;padding:10px 0 18px;border-bottom:1px dashed var(--line)}
+.receipt-top .success-icon{color:#1b6b3a;display:flex;justify-content:center;margin-bottom:8px}
+.receipt-top h3{font-family:'Oswald',sans-serif;font-size:28px;text-transform:uppercase;color:var(--ink)}
+.receipt-top p{font-size:13px;color:var(--muted);margin-top:4px}
+.receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.receipt-cell{padding:11px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.receipt-cell small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.4px}
+.receipt-cell strong{display:block;font-size:13px;color:var(--ink);margin-top:3px}
+.receipt-items{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-2);display:grid;gap:8px;margin-bottom:12px}
+.receipt-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink)}
+.receipt-row span{color:var(--muted)}
+.receipt-total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.receipt-total b{color:var(--red)}

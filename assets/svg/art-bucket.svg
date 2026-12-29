@@ -1,0 +1,8 @@
+<!-- art-bucket -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
+    <circle cx="34" cy="21" r="10" fill="#f5b041" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="52" cy="17" r="11" fill="#e67e22" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="67" cy="23" r="9" fill="#f5b041" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M22 27h52l-6 39H28l-6-39z" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M34 27h6l2 39h-6zM54 27h6l-2 39h-6z" fill="#ed0015"/>
+  </svg>

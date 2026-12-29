@@ -1,0 +1,15 @@
+{
+  "name": "Kababish",
+  "short_name": "Kababish",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ed0015",
+  "icons": [
+    {
+      "src": "/assets/svg/ic-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

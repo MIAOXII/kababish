@@ -1,0 +1,21 @@
+/* hero.css : sirf hero ka style */
+/* Page & Hero */
+.page{max-width:1240px;margin:auto;padding:22px}
+.hero{height:320px;border-radius:25px;overflow:hidden;position:relative;background:var(--hero-bg);border:1px solid var(--line);color:#fff;display:flex;align-items:center;padding:35px 6%;isolation:isolate;box-shadow:var(--shadow-lg)}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 45%,#ffb15c44,transparent 38%),linear-gradient(90deg,#15171c66,transparent 75%);z-index:-1}
+.hero-copy{max-width:450px;z-index:2;padding-bottom:8px}
+.hero-kicker{display:inline-block;background:#ffffff24;border:1px solid #ffffff24;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:11px}
+.hero h2{font-family:Oswald,sans-serif;font-size:clamp(37px,5vw,62px);line-height:1.02;text-transform:uppercase;letter-spacing:-1px}
+.hero h2 span{color:#ffd36c}
+.hero p{font-size:14px;line-height:1.65;margin:12px 0 19px;color:#fff2e9;max-width:350px}
+.hero-button{border:0;border-radius:12px;background:white;color:var(--red);font-weight:800;padding:12px 24px;font-size:13px;transition:.2s;box-shadow:0 6px 18px #00000025;display:inline-flex;align-items:center;gap:6px}
+.hero-button:hover{background:#15171c;color:white;transform:translateY(-2px)}
+.hero-food{position:absolute;right:5%;bottom:-8px;width:min(43%,440px);height:94%;object-fit:contain;filter:drop-shadow(0 12px 18px #00000066);transition:opacity .25s,transform .4s}
+.hero-food.changing{opacity:.15;transform:translateY(10px) scale(.96)}
+.hero-controls{position:absolute;left:15px;right:15px;bottom:11px;display:flex;align-items:center;justify-content:space-between;z-index:3}
+.hero-controls>button{width:32px;height:32px;border:1px solid #ffffff30;border-radius:50%;background:#ffffffd9;color:var(--deep);display:grid;place-items:center;transition:.2s}
+[data-theme="dark"] .hero-controls>button{background:var(--surface);color:#fff}
+.hero-controls>button:hover{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.08)}
+.hero-dots{display:flex;align-items:center;gap:7px}
+.hero-dots i{width:8px;height:8px;border-radius:50%;background:#ffffff80;transition:.25s}
+.hero-dots i.active{width:24px;border-radius:9px;background:#fff}

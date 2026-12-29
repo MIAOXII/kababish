@@ -1,0 +1,5 @@
+<!-- art-corndog -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
+    <path d="M18 52L76 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    <rect x="34" y="22" width="42" height="20" rx="10" transform="rotate(-28 55 32)" fill="#ffd36c" stroke="currentColor" stroke-width="2.4"/>
+  </svg>

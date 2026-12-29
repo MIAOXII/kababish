@@ -1,0 +1,71 @@
+/* theme.css : sirf theme ka style */
+:root,
+[data-theme="red"]{
+  --red:#ed0015;
+  --deep:#c40012;
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#fff8f8;
+  --surface-3:#ffecee;
+  --ink:#17191f;
+  --muted:#6d727c;
+  --line:#e9eaee;
+  --pill-border:#e2b8bc;
+  --pill-text:#b51c29;
+  --tag-bg:#ed0015;
+  --tag-color:#ffffff;
+  --header-bg:#ffffff;
+  --cat-bg:#fffffff5;
+  --shadow:0 10px 30px #1b1b1b12;
+  --shadow-lg:0 22px 55px #0000001e;
+  --loc-bg:radial-gradient(circle at 50% 10%,#ed001514,transparent 55%),linear-gradient(160deg,#f7f7f9,#eceef2);
+  --brand-bg:linear-gradient(135deg,#b80012,#ed0015 60%,#ff3b2f);
+  --hero-bg:linear-gradient(110deg,#a90012,#ed0015,#ff542a);
+  --cart-bar-bg:linear-gradient(100deg,#f02b35,#d90016);
+  --footer-bg:#15171c;
+  --footer-ink:#e7e9ee;
+  --input-bg:#ffffff;
+  --badge-border:#ffffff;
+  --qty-bg:#fff0f1;
+  --qty-border:#ffd4d8;
+  --qty-btn-bg:#ffffff;
+  --qty-num:#c90016;
+  --accent-link:#c90016;
+  --toast-bg:#1b1d24;
+  --toast-border:transparent;
+}
+
+[data-theme="dark"]{
+  --red:#ed0015;
+  --deep:#c40012;
+  --bg:#15171c;
+  --surface:#1d2027;
+  --surface-2:#15171c;
+  --surface-3:#262a34;
+  --ink:#e7e9ee;
+  --muted:#a8adb8;
+  --line:#2f3440;
+  --pill-border:#2f3440;
+  --pill-text:#d6dae3;
+  --tag-bg:#15171ce6;
+  --tag-color:#ff9ba3;
+  --header-bg:#15171cf5;
+  --cat-bg:#15171cf7;
+  --shadow:0 12px 34px #00000045;
+  --shadow-lg:0 22px 60px #00000066;
+  --loc-bg:radial-gradient(circle at 50% 15%,#ed001529,transparent 48%),linear-gradient(155deg,#101216,#191c23);
+  --brand-bg:linear-gradient(135deg,#15171c,#23262f 58%,#650711);
+  --hero-bg:linear-gradient(115deg,#111318 0%,#232630 48%,#8c0714 100%);
+  --cart-bar-bg:linear-gradient(100deg,#1d2027,#15171c 58%,#c90016);
+  --footer-bg:#101216;
+  --footer-ink:#e7e9ee;
+  --input-bg:#15171c;
+  --badge-border:#15171c;
+  --qty-bg:#15171c;
+  --qty-border:#2f3440;
+  --qty-btn-bg:#252932;
+  --qty-num:#ffd36c;
+  --accent-link:#ff8f99;
+  --toast-bg:#101216;
+  --toast-border:#2f3440;
+}

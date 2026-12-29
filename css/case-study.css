@@ -1,0 +1,5 @@
+/* case study page */
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+main{max-width:680px;margin:auto;padding:28px 18px}
+h1,h2{color:var(--red);line-height:1.25}
+a{color:var(--accent-link)}

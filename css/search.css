@@ -1,0 +1,25 @@
+/* search.css : sirf search ka style */
+/* Search Bar */
+.search-wrap{position:relative;margin:18px 0 30px;scroll-margin-top:155px}
+.search-intro{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:23px;margin:0 0 10px;color:var(--ink)}
+.search-intro span{color:var(--red)}
+.search-bar{border:1.5px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #00000012;display:flex;align-items:center;padding:7px 9px 7px 12px;gap:10px;background:var(--surface);transition:.2s}
+.search-bar:focus-within{border-color:var(--red);box-shadow:0 8px 24px #ed001518}
+.search-icon{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--red);color:white}
+.search-bar input{flex:1;min-width:0;border:0;outline:0;box-shadow:none!important;font-size:14px;color:var(--ink);background:transparent;font-weight:500}
+.search-bar input::placeholder{color:var(--muted)}
+.search-bar input::-webkit-search-cancel-button,
+.search-bar input::-webkit-search-decoration,
+.search-bar input::-webkit-search-results-button,
+.search-bar input::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search-submit{width:40px;height:40px;flex:none;border:0;border-radius:11px;background:var(--red);color:white;display:grid;place-items:center;transition:.2s}
+.search-submit:hover{background:var(--deep)}
+.search-clear{width:32px;height:32px;flex:none;border:0;border-radius:9px;background:var(--surface-3);color:var(--muted);display:grid;place-items:center;transition:.18s}
+.search-clear:hover{background:var(--red);color:#fff}
+.search-suggestions{position:absolute;top:calc(100% + 7px);left:8px;right:8px;z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;overflow:hidden}
+.suggestion-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:600;font-size:13px}
+.suggestion-item:hover{background:var(--surface-3)}
+.suggestion-left{display:flex;align-items:center;gap:10px}
+.suggestion-left .ico{color:var(--red)}
+.suggestion-cat{font-size:10px;font-weight:800;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+.search-feedback{padding:6px 12px 0;color:var(--muted);font-size:11px;min-height:18px}

@@ -1,0 +1,8 @@
+<!-- art-icecream -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
+    <path d="M35 37h26L48 67 35 37z" fill="#e5a24d" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="41" cy="31" r="11" fill="#ff9ebb" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="56" cy="31" r="11" fill="#fff4e4" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="48" cy="21" r="10" fill="#ed0015"/>
+    <circle cx="48" cy="11" r="3.5" fill="#ffd36c"/>
+  </svg>

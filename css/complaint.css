@@ -1,0 +1,11 @@
+/* complaint.css : sirf complaint ka style */
+/* Complaint Strip */
+.complaint-strip{width:100%;margin:18px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);color:var(--ink);transition:.2s;box-shadow:0 4px 14px #0000000c}
+.complaint-strip:hover{border-color:var(--red);background:var(--surface-3)}
+.complaint-left{display:flex;align-items:center;gap:13px;min-width:0}
+.complaint-icon{width:40px;height:40px;border-radius:11px;background:var(--surface-3);border:1px solid var(--line);color:var(--red);display:grid;place-items:center;flex:none}
+[data-theme="dark"] .complaint-icon{color:#ff8f99}
+.complaint-strip strong{display:block;font-size:14px;text-align:left;color:var(--ink)}
+.complaint-strip small{display:block;color:var(--muted);margin-top:2px;font-size:12px;text-align:left}
+.complaint-cta{flex:none;padding:8px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--accent-link);font-size:12px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.complaint-strip:hover .complaint-cta{background:var(--red);border-color:var(--red);color:#fff}

@@ -1,0 +1,7 @@
+<!-- art-burger -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
+    <path d="M18 34c0-14 13-22 30-22s30 8 30 22H18z" fill="#f3b664" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M16 38h64v7H16z" fill="#2ea85d" stroke="currentColor" stroke-width="2"/>
+    <path d="M18 45h60l-6 9H24l-6-9z" fill="#ed0015" stroke="currentColor" stroke-width="2"/>
+    <path d="M18 54h60v8a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5v-8z" fill="#e5a24d" stroke="currentColor" stroke-width="2.5"/>
+  </svg>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="red">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ed0015">
+<meta name="description" content="Kababish is a food ordering website demo by miaoxii. Browse BBQ, biryani, burgers, pizza and more, customise your dish and build your order online.">
+<title>Kababish | Order BBQ, Biryani, Burgers &amp; Pizza Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<!-- SEO -->
+<meta name="author" content="miaoxii">
+<link rel="canonical" href="https://kababish.vercel.app/">
+<link rel="icon" href="assets/svg/ic-logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kababish | Order Online, by miaoxii">
+<meta property="og:description" content="Food ordering website designed and built by miaoxii.">
+<meta property="og:url" content="https://kababish.vercel.app/">
+<meta property="og:image" content="https://kababish.vercel.app/assets/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<meta name="twitter:title" content="Kababish | Order BBQ, Biryani, Burgers &amp; Pizza Online">
+<meta name="twitter:description" content="Kababish is a food ordering website demo by miaoxii. Browse BBQ, biryani, burgers, pizza and more, customise your dish and build your order online.">
+<meta name="twitter:image" content="https://kababish.vercel.app/assets/images/og-image.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Kababish", "url": "https://kababish.vercel.app/", "description": "Kababish is a food ordering website demo by miaoxii. Browse BBQ, biryani, burgers, pizza and more, customise your dish and build your order online.", "creator": {"@type": "Person", "name": "miaoxii", "url": "https://miaoxii.vercel.app"}}</script>
+</head>
+<body class="location-open">
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Kababish: order BBQ, biryani, burgers and pizza online</h1>
+
+<!-- CORNER THEME BUTTON (location screen only) -->
+<button class="corner-theme-btn" id="cornerThemeBtn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch Red / Dark theme">
+  <svg class="ico" data-theme-svg><use href="#ic-moon"></use></svg>
+</button>
+
+<!-- LOCATION SCREEN -->
+<section class="location-screen" id="locationScreen">
+  <main class="order-card">
+    <header class="brand">
+      <div class="logo-lockup">
+        <svg width="76" height="76" aria-hidden="true"><use href="#ic-logo"></use></svg>
+        <div>
+          <div class="logo-title">KABABISH</div>
+          <div class="logo-tag">Grill · Fast Food</div>
+        </div>
+      </div>
+    </header>
+    <section class="location-content" id="locationContent">
+      <div class="order-toggle" role="group" aria-label="Order type">
+        <button type="button" class="active" data-type="delivery" aria-pressed="true">
+          <svg class="ico ico-sm"><use href="#ic-bike"></use></svg>
+          <span>Delivery</span>
+        </button>
+        <button type="button" data-type="pickup" aria-pressed="false">
+          <svg class="ico ico-sm"><use href="#ic-bag"></use></svg>
+          <span>Pick-Up</span>
+        </button>
+      </div>
+      <p class="location-heading" id="locationHeading">Please select your delivery location</p>
+      <div id="deliverySection">
+        <button class="current-location" id="currentLocation" type="button">
+          <svg class="ico ico-sm"><use href="#ic-pin"></use></svg>
+          <span>Use Current Location</span>
+        </button>
+        <div class="location-status" id="locationStatus" role="status" aria-live="polite" hidden></div>
+        <div class="form-group">
+          <label for="city">Please Select City</label>
+          <div class="select-wrap">
+            <select id="city">
+              <option value="">Select City</option>
+              <option selected>Karachi</option>
+              <option>Lahore</option>
+              <option>Islamabad</option>
+              <option>Rawalpindi</option>
+              <option>Hyderabad</option>
+            </select>
+            <span class="select-arrow"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="area">Please Select Your Area</label>
+          <div class="select-wrap">
+            <select id="area"><option value="">Please select your area</option></select>
+            <span class="select-arrow"></span>
+          </div>
+        </div>
+      </div>
+      <div id="pickupSection" hidden>
+        <div class="form-group">
+          <label for="pickupCity">Please Select City</label>
+          <div class="select-wrap">
+            <select id="pickupCity">
+              <option value="">Select City</option>
+              <option selected>Karachi</option>
+              <option>Lahore</option>
+              <option>Islamabad</option>
+              <option>Rawalpindi</option>
+              <option>Hyderabad</option>
+            </select>
+            <span class="select-arrow"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="branch">Please Select Your Branch</label>
+          <div class="select-wrap">
+            <select id="branch"><option value="">Please select your branch</option></select>
+            <span class="select-arrow"></span>
+          </div>
+        </div>
+        <div class="branch-card" id="branchCard" hidden>
+          <div class="pin"><svg class="ico"><use href="#ic-pin"></use></svg></div>
+          <div>
+            <h3>Branch Location</h3>
+            <p id="branchAddress"></p>
+            <a id="directionsLink" href="#" target="_blank" rel="noopener noreferrer">
+              <svg class="ico ico-sm"><use href="#ic-ext"></use></svg>
+              <span>Get Directions</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="location-footer">
+      <button class="primary" id="continueBtn" type="button" disabled>
+        <span>Continue to Kababish</span>
+        <svg class="ico"><use href="#ic-arrow-r"></use></svg>
+      </button>
+    </footer>
+  </main>
+</section>
+
+<!-- STOREFRONT -->
+<main class="store" id="storefront" hidden>
+  <div class="top-stripe"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="header-logo-btn" type="button" id="logoHomeBtn" aria-label="Kababish Home">
+        <svg width="52" height="52" aria-hidden="true"><use href="#ic-logo"></use></svg>
+        <div class="header-brand-text">
+          <b>KABABISH</b>
+          <small>ORDER ONLINE</small>
+        </div>
+      </button>
+      <button class="header-location" id="changeLocation" type="button">
+        <span class="pin-small"><svg class="ico"><use href="#ic-pin"></use></svg></span>
+        <span>
+          <strong>Change Location</strong>
+          <small id="selectedPlace">Karachi</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <button class="round-action" type="button" data-theme-toggle aria-label="Switch theme" title="Switch Red / Dark theme">
+        <svg class="ico" data-theme-svg><use href="#ic-moon"></use></svg>
+      </button>
+      <button class="round-action" aria-label="Call us" type="button" id="callButton">
+        <svg class="ico"><use href="#ic-phone"></use></svg>
+      </button>
+      <button class="round-action" aria-label="Open cart" type="button" id="headerCart">
+        <svg class="ico"><use href="#ic-cart"></use></svg><span class="cart-count" id="headerCount">0</span>
+      </button>
+      <button class="round-action" aria-label="Open navigation menu" type="button" id="menuButton">
+        <svg class="ico"><use href="#ic-menu"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="page">
+    <section class="hero" id="heroBanner" aria-label="Featured food offers">
+      <div class="hero-copy">
+        <div class="hero-kicker" id="heroKicker">Kababish Signature</div>
+        <h2 id="heroTitle">Spicy <span>crunch</span><br>range</h2>
+        <p id="heroDescription">Big flavour. Extra crunch. Made fresh over fire &amp; spice for you.</p>
+        <button class="hero-button" type="button" id="heroOrder">
+          <span>Explore Menu</span>
+          <svg class="ico ico-sm"><use href="#ic-arrow-d"></use></svg>
+        </button>
+      </div>
+      <img class="hero-food" id="heroFood" src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=850&q=85" alt="Crispy fried chicken meal">
+      <div class="hero-controls">
+        <button type="button" id="heroPrev" aria-label="Previous offer"><svg class="ico ico-sm"><use href="#ic-arrow-l"></use></svg></button>
+        <div class="hero-dots" id="heroDots"><i class="active"></i><i></i><i></i></div>
+        <button type="button" id="heroNext" aria-label="Next offer"><svg class="ico ico-sm"><use href="#ic-arrow-r"></use></svg></button>
+      </div>
+    </section>
+
+    <button class="complaint-strip" type="button" id="openComplaintBtn">
+      <span class="complaint-left">
+        <span class="complaint-icon"><svg class="ico"><use href="#ic-msg"></use></svg></span>
+        <span>
+          <strong>Customer Care &amp; Complaints</strong>
+          <small>Order issue, delivery delay, or feedback? Log a ticket in seconds.</small>
+        </span>
+      </span>
+      <span class="complaint-cta">
+        <span>Report Issue</span>
+        <svg class="ico ico-sm"><use href="#ic-arrow-r"></use></svg>
+      </span>
+    </button>
+
+    <nav class="category-row" aria-label="Food categories" id="categories">
+      <button class="category active" data-category="All">All Items</button>
+      <button class="category" data-category="BBQ">BBQ &amp; Karahi</button>
+      <button class="category" data-category="Biryani">Biryani</button>
+      <button class="category" data-category="Chicken">Chicken</button>
+      <button class="category" data-category="Burgers">Burgers</button>
+      <button class="category" data-category="Wraps">Wraps &amp; Rolls</button>
+      <button class="category" data-category="Corn Dogs">Corn Dogs</button>
+      <button class="category" data-category="Chinese">Chinese</button>
+      <button class="category" data-category="Hot Pot">Hot Pot</button>
+      <button class="category" data-category="Pizza">Pizza</button>
+      <button class="category" data-category="Pasta">Pasta</button>
+      <button class="category" data-category="Sides">Sides</button>
+      <button class="category" data-category="Ice Cream">Ice Cream</button>
+      <button class="category" data-category="Desserts">Desserts</button>
+      <button class="category" data-category="Drinks">Drinks</button>
+    </nav>
+
+    <div class="search-wrap" id="searchArea">
+      <div class="search-intro">Search for <span>your favourites</span></div>
+      <form class="search-bar" id="searchForm">
+        <span class="search-icon"><svg class="ico"><use href="#ic-search"></use></svg></span>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Search for..." aria-label="Search food">
+        <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden><svg class="ico ico-sm"><use href="#ic-x"></use></svg></button>
+        <button class="search-submit" type="submit" aria-label="Search"><svg class="ico"><use href="#ic-arrow-r"></use></svg></button>
+      </form>
+      <div class="search-suggestions" id="searchSuggestions" hidden></div>
+      <p class="search-feedback" id="searchFeedback" aria-live="polite"></p>
+    </div>
+
+    <div id="menuSections" aria-live="polite"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg width="58" height="58" aria-hidden="true"><use href="#ic-logo"></use></svg>
+          <div>
+            <b>KABABISH</b>
+            <small>GRILL · FAST FOOD</small>
+          </div>
+        </div>
+        <p class="footer-about">Bringing bold spices, charcoal-grilled BBQ, crispy fried chicken, and indulgent desserts straight to your doorstep across major cities in Pakistan.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-footer-action="home">Home</button></li>
+          <li><button type="button" data-footer-action="menu">Full Menu</button></li>
+          <li><button type="button" data-footer-action="search">Search Food</button></li>
+          <li><button type="button" data-footer-action="cart">View Cart</button></li>
+          <li><button type="button" data-footer-action="complaint">Submit a Complaint</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Top Categories</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-footer-cat="BBQ">BBQ &amp; Karahi</button></li>
+          <li><button type="button" data-footer-cat="Biryani">Biryani</button></li>
+          <li><button type="button" data-footer-cat="Burgers">Burgers &amp; Deals</button></li>
+          <li><button type="button" data-footer-cat="Chinese">Chinese</button></li>
+          <li><button type="button" data-footer-cat="Desserts">Desserts &amp; Drinks</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours &amp; Care</h4>
+        <div class="footer-contact">
+          <span><strong>Mon – Sun:</strong> 12:00 PM – 1:00 AM</span>
+          <span><strong>Cities:</strong> Karachi, Lahore, Islamabad, Rawalpindi, Hyderabad</span>
+          <span><strong>Support:</strong> care@kababish.example</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kababish. All rights reserved.</span>
+      <span>Demo project by <a href="https://miaoxii.vercel.app" rel="author">miaoxii</a> · <a href="case-study.html">Case Study</a></span>
+    </div>
+  </footer>
+
+  <button class="bottom-search" id="bottomSearch" type="button" aria-label="Search menu"><svg class="ico ico-lg"><use href="#ic-search"></use></svg></button>
+  <button class="cart-bar" id="cartBar" type="button" hidden>
+    <span class="cart-number" id="cartNumber">0</span>
+    <span>View Cart</span>
+    <span class="cart-total">Rs. <b id="cartTotal">0</b> <svg class="ico ico-sm"><use href="#ic-arrow-r"></use></svg></span>
+  </button>
+</main>
+
+<!-- ITEM DETAIL & CUSTOMIZATION MODAL -->
+<div class="detail-modal" id="detailModal" hidden>
+  <section class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-hero">
+      <img id="detailImg" src="" alt="">
+      <button type="button" class="share-btn" id="detailShare" aria-label="Share item">↗</button>
+      <span class="tag" id="detailTag">SIGNATURE</span>
+      <button class="detail-close" id="closeDetail" type="button" aria-label="Close item details">×</button>
+    </div>
+    <div class="detail-body">
+      <div class="detail-top">
+        <h2 id="detailTitle">Item Name</h2>
+        <div class="detail-price" id="detailBasePrice">Rs. 0</div>
+      </div>
+      <p class="detail-desc" id="detailDesc"></p>
+
+      <div class="option-group">
+        <div class="option-head">
+          <h3>Serving / Preference</h3>
+          <span class="option-tag">Required</span>
+        </div>
+        <div class="option-list" id="detailSizeOptions"></div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-head">
+          <h3>Add-Ons &amp; Extras</h3>
+          <span class="option-tag">Optional</span>
+        </div>
+        <div class="option-list" id="detailAddonOptions"></div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-head">
+          <h3><label for="detailInstructions">Special Instructions</label></h3>
+          <span class="option-tag">Kitchen Note</span>
+        </div>
+        <textarea class="notes-textarea" id="detailInstructions" maxlength="220" placeholder="e.g. Less oil, extra spicy, no onions, separate raita, cutlery included..."></textarea>
+        <div class="notes-hint"><span id="notesCount">0</span>/220 characters</div>
+      </div>
+    </div>
+    <footer class="detail-footer">
+      <div class="detail-qty">
+        <button type="button" id="detailMinus" aria-label="Decrease quantity">−</button>
+        <b id="detailQty">1</b>
+        <button type="button" id="detailPlus" aria-label="Increase quantity">+</button>
+      </div>
+      <button class="detail-add-btn" id="detailAddBtn" type="button">Add to Cart · Rs. 0</button>
+    </footer>
+  </section>
+</div>
+
+<!-- NAVIGATION DRAWER -->
+<div class="menu-overlay" id="menuOverlay" hidden>
+  <aside class="menu-drawer" role="dialog" aria-label="Main menu">
+    <div class="menu-head">
+      <div class="menu-brand">
+        <svg width="46" height="46" aria-hidden="true"><use href="#ic-logo"></use></svg>
+        <div>KABABISH<small>ORDER ONLINE</small></div>
+      </div>
+      <button class="menu-close" id="closeMenu" type="button" aria-label="Close menu">×</button>
+    </div>
+    <div class="menu-order-card">
+      <b><svg class="ico ico-sm"><use href="#ic-pin"></use></svg> Your selected location</b>
+      <span id="menuLocation">Karachi</span>
+      <span id="menuOrderType">Delivery order</span>
+      <button type="button" id="menuChangeLocation" class="secondary" style="margin-top:10px;padding:8px 12px;border-radius:9px;width:100%">Change location</button>
+    </div>
+    <div class="menu-label">QUICK LINKS</div>
+    <nav class="menu-links">
+      <button type="button" data-menu-action="home"><span class="mi"><svg class="ico"><use href="#ic-home"></use></svg></span>Home</button>
+      <button type="button" data-menu-action="menu"><span class="mi"><svg class="ico"><use href="#ic-utensils"></use></svg></span>Full Menu</button>
+      <button type="button" data-menu-action="search"><span class="mi"><svg class="ico"><use href="#ic-search"></use></svg></span>Search Food</button>
+      <button type="button" data-menu-action="cart"><span class="mi"><svg class="ico"><use href="#ic-cart"></use></svg></span>My Cart</button>
+      <button type="button" data-menu-action="offers"><span class="mi"><svg class="ico"><use href="#ic-tag"></use></svg></span>Popular &amp; Offers</button>
+      <button type="button" data-menu-action="complaint"><span class="mi"><svg class="ico"><use href="#ic-msg"></use></svg></span>Customer Care &amp; Complaints</button>
+      <button type="button" data-menu-action="contact"><span class="mi"><svg class="ico"><use href="#ic-phone"></use></svg></span>Contact Support</button>
+    </nav>
+    <div class="menu-label">BROWSE CATEGORIES</div>
+    <nav class="menu-links" id="menuCategoryLinks">
+      <button type="button" data-menu-category="BBQ"><span class="mi"><svg class="ico"><use href="#ic-flame"></use></svg></span>BBQ &amp; Karahi</button>
+      <button type="button" data-menu-category="Biryani"><span class="mi"><svg class="ico"><use href="#ic-utensils"></use></svg></span>Biryani</button>
+      <button type="button" data-menu-category="Chicken"><span class="mi"><svg class="ico"><use href="#ic-flame"></use></svg></span>Chicken</button>
+      <button type="button" data-menu-category="Burgers"><span class="mi"><svg class="ico"><use href="#ic-tag"></use></svg></span>Burgers &amp; Deals</button>
+      <button type="button" data-menu-category="Wraps"><span class="mi"><svg class="ico"><use href="#ic-bag"></use></svg></span>Wraps &amp; Rolls</button>
+      <button type="button" data-menu-category="Chinese"><span class="mi"><svg class="ico"><use href="#ic-utensils"></use></svg></span>Chinese</button>
+      <button type="button" data-menu-category="Ice Cream"><span class="mi"><svg class="ico"><use href="#ic-tag"></use></svg></span>Ice Cream</button>
+    </nav>
+    <div class="menu-foot">Freshly prepared. Delivered with care.<br>Kababish · Frontend ordering demo</div>
+  </aside>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-panel" id="cartPanel" hidden>
+  <aside class="cart-drawer">
+    <div class="drawer-head">
+      <h2>Your Cart</h2>
+      <button class="close-cart" id="closeCart" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-lines" id="cartItems"></div>
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><b>Rs. <span id="drawerSubtotal">0</span></b></div>
+      <div class="summary-row"><span>GST / Service (5%)</span><b>Rs. <span id="drawerTax">0</span></b></div>
+      <div class="summary-row"><span>Delivery fee</span><b>Rs. <span id="deliveryFee">150</span></b></div>
+      <div class="summary-row total"><span>Total</span><span>Rs. <b id="drawerTotal">0</b></span></div>
+    </div>
+    <button class="primary checkout" id="checkoutButton" type="button">
+      <span>Proceed to Checkout</span>
+      <svg class="ico"><use href="#ic-arrow-r"></use></svg>
+    </button>
+  </aside>
+</div>
+
+<!-- FULL CHECKOUT & POST-ORDER RECEIPT MODAL -->
+<div class="checkout-modal" id="checkoutModal" hidden>
+  <section class="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="checkout-head">
+      <h2 id="checkoutTitle">Checkout</h2>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="gift-pill" id="sendGiftBtn" type="button" aria-pressed="false">
+          <svg class="ico ico-sm"><use href="#ic-gift"></use></svg>
+          <span>Send as a Gift</span>
+        </button>
+        <button class="close-cart" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+      </div>
+    </div>
+
+    <div id="checkoutPreBanner">
+      <div class="pickup-branch-box" id="checkoutPickupCard" hidden>
+        <small style="text-transform:uppercase;letter-spacing:.4px">This is a <strong>TAKEAWAY ORDER</strong></small>
+        <div>You have to collect your order from</div>
+        <strong id="checkoutBranchName">Kababish Branch</strong>
+        <div id="checkoutBranchAddress"></div>
+        <a id="checkoutBranchLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span>View Location</span>
+          <svg class="ico ico-sm"><use href="#ic-pin"></use></svg>
+        </a>
+        <div>Phone: <strong id="checkoutBranchPhone" style="display:inline;font-size:13px">021-111-522-224</strong></div>
+      </div>
+
+      <div class="mode-banner">
+        <div class="mode-banner-icon" id="checkoutModeIcon"><svg class="ico"><use href="#ic-bike"></use></svg></div>
+        <div>
+          <div>This is a <span class="mode-badge" id="checkoutModeBadge">Delivery Order</span></div>
+          <small id="checkoutModeSub">Just a last step, please enter your details.</small>
+        </div>
+      </div>
+    </div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <div class="form-row-2">
+        <div>
+          <label for="customerTitle">Title</label>
+          <select id="customerTitle" name="title">
+            <option>Mr.</option>
+            <option>Ms.</option>
+            <option>Mrs.</option>
+          </select>
+        </div>
+        <div>
+          <div class="label-req"><label for="customerName">Full Name</label><span class="req-text">*Required</span></div>
+          <input id="customerName" name="name" autocomplete="name" placeholder="Full Name" required>
+        </div>
+      </div>
+
+      <div class="form-row-equal">
+        <div>
+          <div class="label-req"><label for="customerPhone">Mobile Number</label><span class="req-text">*Required</span></div>
+          <input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="03xx-xxxxxxx" pattern="[0-9+() -]{10,16}" required>
+        </div>
+        <div>
+          <label for="customerAltPhone">Alternate Mobile Number</label>
+          <input id="customerAltPhone" name="altPhone" type="tel" placeholder="03xx-xxxxxxx">
+        </div>
+      </div>
+
+      <div id="deliveryFieldsWrap">
+        <div class="label-req"><label for="customerAddress">Delivery Address</label><span class="req-text">*Required</span></div>
+        <div class="input-with-tag">
+          <input id="customerAddress" name="address" placeholder="Enter your complete address" required>
+          <span class="input-area-tag" id="checkoutAreaTag">Karachi</span>
+        </div>
+
+        <div class="form-row-equal">
+          <div>
+            <label for="customerLandmark">Nearest Landmark</label>
+            <input id="customerLandmark" name="landmark" placeholder="any famous place nearby">
+          </div>
+          <div>
+            <label for="customerEmail">Email Address</label>
+            <input id="customerEmail" name="email" type="email" placeholder="Enter your email">
+          </div>
+        </div>
+
+        <label for="customerInstructions">Delivery Instructions</label>
+        <input id="customerInstructions" name="instructions" placeholder="Delivery Instructions">
+      </div>
+
+      <div id="pickupFieldsWrap" hidden>
+        <label for="pickupNotes">Pickup Notes</label>
+        <input id="pickupNotes" name="pickupNotes" placeholder="Pickup Notes">
+
+        <label for="customerEmailPickup">Email Address</label>
+        <input id="customerEmailPickup" name="emailPickup" type="email" placeholder="Enter your email">
+      </div>
+
+      <label>Payment Information</label>
+      <div class="payment-grid" id="paymentMethods">
+        <label class="payment-option selected" data-pay="cod">
+          <span class="payment-check">✓</span>
+          <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+          <svg class="ico ico-lg" style="color:#1b6b3a"><use href="#ic-cash"></use></svg>
+          <span id="codLabelText">Cash on Delivery</span>
+        </label>
+        <label class="payment-option" data-pay="online">
+          <span class="payment-check">✓</span>
+          <input type="radio" name="paymentMethod" value="Online Payment">
+          <svg class="ico ico-lg" style="color:#1d4ed8"><use href="#ic-card"></use></svg>
+          <span>Online Payment</span>
+        </label>
+      </div>
+
+      <div class="online-gateway-box" id="onlineGatewayBox" hidden>
+        <div class="gateway-tabs" role="tablist" aria-label="Online payment options">
+          <button type="button" class="gateway-tab active" data-gateway="easypaisa">
+            <span class="gateway-badge badge-ep">EP</span><span>Easypaisa</span>
+          </button>
+          <button type="button" class="gateway-tab" data-gateway="jazzcash">
+            <span class="gateway-badge badge-jc">JC</span><span>JazzCash</span>
+          </button>
+          <button type="button" class="gateway-tab" data-gateway="card">
+            <span class="gateway-badge badge-card">CARD</span><span>Debit / Credit</span>
+          </button>
+          <button type="button" class="gateway-tab" data-gateway="bank">
+            <span class="gateway-badge badge-bank">RAAST</span><span>Bank / IBFT</span>
+          </button>
+        </div>
+
+        <div id="gatewayWalletFields">
+          <label for="walletNumber" id="walletLabel">Easypaisa Mobile Number</label>
+          <input id="walletNumber" type="tel" placeholder="03xx-xxxxxxx">
+          <p class="gateway-note" id="walletHint">A demo payment approval prompt will be simulated for your Easypaisa wallet.</p>
+        </div>
+
+        <div id="gatewayCardFields" hidden>
+          <label for="cardHolder">Cardholder Name</label>
+          <input id="cardHolder" placeholder="Name on card">
+          <div class="form-row-3">
+            <div><label for="cardNumber">Card Number</label><input id="cardNumber" inputmode="numeric" maxlength="19" placeholder="4242 •••• •••• 4242"></div>
+            <div><label for="cardExpiry">Expiry</label><input id="cardExpiry" maxlength="5" placeholder="MM/YY"></div>
+            <div><label for="cardCvv">CVV</label><input id="cardCvv" inputmode="numeric" maxlength="4" placeholder="123"></div>
+          </div>
+          <p class="gateway-note">Supports Visa, Mastercard &amp; UnionPay (demo checkout only).</p>
+        </div>
+
+        <div id="gatewayBankFields" hidden>
+          <label for="bankAccountRef">Account / Raast ID Reference</label>
+          <input id="bankAccountRef" placeholder="PKxxMEZN... or 03xx-xxxxxxx">
+          <p class="gateway-note">Demo bank transfer reference will be attached to your order receipt.</p>
+        </div>
+      </div>
+
+      <div id="changeRequestWrap">
+        <label for="changeRequest">Change Request</label>
+        <input id="changeRequest" name="changeRequest" placeholder="Rs. 500">
+      </div>
+
+      <div class="checkout-items" id="checkoutItems"></div>
+      <button class="view-more-btn" id="toggleMoreItems" type="button" hidden>View More</button>
+
+      <div class="checkout-breakdown">
+        <div class="summary-row"><span><svg class="ico ico-sm"><use href="#ic-calc"></use></svg> Total</span><b>Rs. <span id="checkoutSubtotal">0</span></b></div>
+        <div class="summary-row"><span><svg class="ico ico-sm"><use href="#ic-tag"></use></svg> Tax (5%)</span><b>Rs. <span id="checkoutTax">0</span></b></div>
+        <div class="summary-row" id="checkoutFeeRow"><span><svg class="ico ico-sm"><use href="#ic-bike"></use></svg> Delivery Fee</span><b>Rs. <span id="checkoutFee">0</span></b></div>
+        <div class="checkout-total"><span>Grand Total</span><span>Rs. <b id="checkoutTotal">0</b></span></div>
+      </div>
+
+      <p class="checkout-note">Demo checkout only. No real payment is charged and this order is not sent to a restaurant.</p>
+      <div class="checkout-actions">
+        <button class="primary" type="submit">
+          <svg class="ico"><use href="#ic-bag"></use></svg>
+          <span>Place Order</span>
+        </button>
+        <button class="continue-shopping-link" id="cancelCheckout" type="button">← continue to add more items</button>
+      </div>
+    </form>
+
+    <div class="receipt-box" id="orderSuccess" hidden>
+      <div class="receipt-top">
+        <div class="success-icon"><svg style="width:52px;height:52px"><use href="#ic-check-circle"></use></svg></div>
+        <h3>Order Confirmed</h3>
+        <p id="receiptSubtitle">Your kitchen ticket has been generated. Estimated time: 35–45 mins.</p>
+      </div>
+      <div class="receipt-meta" id="receiptMeta"></div>
+      <div class="receipt-items" id="receiptItems"></div>
+      <div class="checkout-actions">
+        <button class="primary" id="finishOrder" type="button">Back to Menu</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COMPLAINT MODAL -->
+<div class="checkout-modal" id="complaintModal" hidden>
+  <section class="checkout-card">
+    <div class="checkout-head">
+      <h2>Submit a Complaint</h2>
+      <button class="close-cart" id="closeComplaint" type="button" aria-label="Close complaint form">×</button>
+    </div>
+    <form class="checkout-form" id="complaintForm">
+      <label for="compName">Full name</label>
+      <input id="compName" placeholder="Enter your name" required>
+      <label for="compPhone">Phone number</label>
+      <input id="compPhone" type="tel" placeholder="03XXXXXXXXX" required>
+      <label for="compOrderId">Order ID (optional)</label>
+      <input id="compOrderId" placeholder="e.g. KB-1234567">
+      <label for="compType">Complaint category</label>
+      <select id="compType" required>
+        <option value="">Select an issue</option>
+        <option value="Late Delivery">Late Delivery</option>
+        <option value="Food Quality">Food Quality / Temperature</option>
+        <option value="Missing Item">Missing or Wrong Item</option>
+        <option value="Staff Behaviour">Staff / Rider Behaviour</option>
+        <option value="Other">Other Feedback</option>
+      </select>
+      <label for="compDetails">Describe your issue</label>
+      <textarea id="compDetails" placeholder="Please share details so our care team can help..." required></textarea>
+      <p class="checkout-note">This is a frontend demo complaint form. Submitting generates a sample ticket ID locally.</p>
+      <div class="checkout-actions">
+        <button class="primary" type="submit">Submit Complaint</button>
+        <button class="secondary" id="cancelComplaint" type="button">Cancel</button>
+      </div>
+    </form>
+    <div class="receipt-box" id="complaintSuccess" hidden>
+      <div class="receipt-top">
+        <div class="success-icon"><svg style="width:52px;height:52px"><use href="#ic-check-circle"></use></svg></div>
+        <h3>Complaint Logged</h3>
+        <p id="complaintSuccessMsg"></p>
+      </div>
+      <div class="checkout-actions">
+        <button class="primary" id="finishComplaint" type="button">Done</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- REMOVE CONFIRMATION MODAL -->
+<div class="checkout-modal" id="confirmRemoveModal" hidden>
+  <section class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-icon">−</div>
+    <h3 id="confirmTitle">Remove item?</h3>
+    <p id="confirmRemoveText">Are you sure you want to remove this item from your cart?</p>
+    <div class="confirm-actions">
+      <button class="secondary" id="cancelRemoveBtn" type="button">Keep it</button>
+      <button class="danger-btn" id="confirmRemoveBtn" type="button">Remove</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

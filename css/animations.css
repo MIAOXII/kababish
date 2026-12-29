@@ -1,0 +1,15 @@
+/* animations.css : sirf animations ka style */
+@keyframes pillIn{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes cartBounce{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) scale(1.045)}70%{transform:translateX(-50%) scale(.985)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes badgePop{0%{transform:scale(1)}45%{transform:scale(1.4)}100%{transform:scale(1)}}
+.cart-bar.bump{animation:cartBounce .36s cubic-bezier(.34,1.56,.64,1)}
+.cart-count.bump{animation:badgePop .3s cubic-bezier(.34,1.56,.64,1)}
+
+.confirm-card{width:min(100%,350px);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:var(--shadow-lg);animation:pillIn .2s ease-out}
+.confirm-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--surface-3);color:var(--red);display:grid;place-items:center;font-size:24px;font-weight:800}
+.confirm-card h3{font-size:18px;margin-bottom:7px;color:var(--ink)}
+.confirm-card p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:18px}
+.confirm-actions{display:flex;gap:10px}
+.confirm-actions button{flex:1;height:44px;border-radius:12px;font-weight:800;font-size:13px}
+.danger-btn{border:0;background:var(--red);color:#fff;transition:.2s}
+.danger-btn:hover{background:var(--deep)}

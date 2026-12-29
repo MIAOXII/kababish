@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kababish.vercel.app/sitemap.xml

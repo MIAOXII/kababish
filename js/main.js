@@ -1,0 +1,37 @@
+// main.js : main wala feature/data
+import {loadSprite} from './core/sprite.js';
+import './data/locations.js';
+import './core/dom.js';
+import './features/theme.js';
+import './features/location.js';
+import './data/products.js';
+import './data/options.js';
+import './features/placeholder.js';
+import './features/hero.js';
+import './features/product-card.js';
+import './features/menu.js';
+import './features/search.js';
+import './features/item-actions.js';
+import './features/item-modal.js';
+import './ui/toast.js';
+import './features/remove-confirm.js';
+import './features/cart.js';
+import './features/events.js';
+import './features/cart-drawer.js';
+import './features/payment.js';
+import './features/checkout.js';
+import './features/complaint.js';
+import './features/navigation.js';
+import './core/utils.js';
+import './core/state.js';
+import './features/share.js';
+import {renderProducts} from './features/menu.js';
+import {updateCart} from './features/cart.js';
+import {setGatewayTab} from './features/payment.js';
+import {initShare} from './features/share.js';
+
+loadSprite();
+setGatewayTab('easypaisa');
+renderProducts();
+updateCart();
+initShare();

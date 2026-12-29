@@ -1,0 +1,5 @@
+<!-- art-bowl -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
+    <path d="M18 34h60c0 18-13 30-30 30S18 52 18 34z" fill="#1f242d" stroke="currentColor" stroke-width="2.5"/>
+    <circle cx="36" cy="29" r="9" fill="#ed0015"/><circle cx="52" cy="26" r="10" fill="#ff542a"/><circle cx="65" cy="30" r="8" fill="#ffd36c"/>
+  </svg>

@@ -1,0 +1,9 @@
+/* floating-bars.css : sirf floating-bars ka style */
+/* Floating Bars */
+.cart-bar{position:fixed;z-index:30;left:calc(50% + 34px);bottom:13px;transform:translateX(-50%);width:min(calc(100% - 100px),820px);min-height:66px;border:1px solid #ffffff24;border-radius:17px;background:var(--cart-bar-bg);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 17px;box-shadow:0 8px 24px #00000044;font-size:15px;font-weight:800}
+.cart-number{width:37px;height:37px;border-radius:50%;background:white;color:var(--red);display:grid;place-items:center}
+[data-theme="dark"] .cart-number{background:var(--red);color:#fff}
+.cart-total{display:flex;align-items:center;gap:8px}
+.bottom-search{position:fixed;z-index:31;left:13px;bottom:13px;width:62px;height:62px;border:1px solid var(--line);border-radius:17px;background:var(--red);color:white;display:grid;place-items:center;box-shadow:0 8px 24px #00000038;transition:.2s}
+[data-theme="dark"] .bottom-search{background:var(--surface)}
+.bottom-search:hover{transform:translateY(-2px);background:var(--deep);border-color:var(--red)}

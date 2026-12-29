@@ -1,0 +1,24 @@
+/* header.css : sirf header ka style */
+/* Storefront Header */
+.store{min-height:100vh;background:var(--bg)}
+.top-stripe{height:10px;background:repeating-linear-gradient(90deg,var(--bg) 0 18px,#ed0015 19px 42px);border-bottom:1px solid var(--line)}
+.site-header{height:84px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,calc((100% - 1240px)/2));border-bottom:1px solid var(--line);background:var(--header-bg);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #00000010}
+.header-left{display:flex;align-items:center;gap:10px;min-width:0}
+.header-logo-btn{display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:4px 0;text-align:left}
+.header-brand-text{line-height:1}
+.header-brand-text b{font-family:'Oswald',sans-serif;font-size:24px;color:var(--red);letter-spacing:.6px;display:block}
+[data-theme="dark"] .header-brand-text b{color:#fff}
+.header-brand-text small{font-size:8px;font-weight:800;letter-spacing:2.4px;color:var(--muted);display:block;margin-top:2px}
+
+.header-location{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:7px 11px;text-align:left;min-width:145px;display:flex;align-items:center;gap:7px;transition:.2s}
+.header-location:hover{border-color:var(--red);background:var(--surface-3)}
+.pin-small{color:var(--red);display:grid;place-items:center}
+.header-location strong{display:block;font-size:10px;color:var(--muted)}
+.header-location small{display:block;font-size:11px;font-weight:700;color:var(--ink);max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.header-actions{display:flex;align-items:center;gap:8px}
+.round-action{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface-3);color:var(--red);position:relative;display:grid;place-items:center;transition:.2s}
+[data-theme="dark"] .round-action{background:var(--surface);color:#fff}
+.round-action:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cart-count{position:absolute;right:-4px;top:-5px;background:var(--red);color:white;border:2px solid var(--badge-border);border-radius:20px;min-width:20px;height:20px;font-size:10px;display:grid;place-items:center;font-weight:800}
+.round-action:hover .cart-count{background:#15171c}
