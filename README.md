@@ -10,6 +10,8 @@
 [![Portfolio](https://img.shields.io/badge/Developer-miaoxii-17191f?style=for-the-badge&logo=githubpages&logoColor=white)](https://miaoxii.vercel.app)
 [![License](https://img.shields.io/badge/License-MIT-2ea85d?style=for-the-badge)](LICENSE)
 
+![Geolocation API](https://img.shields.io/badge/Geolocation%20API-Browser-4285F4?style=flat-square&logo=googlemaps&logoColor=white)
+![OpenStreetMap](https://img.shields.io/badge/Reverse%20Geocoding-OpenStreetMap-7EBC6F?style=flat-square&logo=openstreetmap&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
@@ -27,6 +29,8 @@ Kababish lets customers browse **50 menu items** across BBQ, biryani, burgers, p
 
 The site is built around one goal: a **clear, predictable path from location to checkout**.
 
+> 🔐 **Location:** Current location needs the user's permission in the browser and an internet connection for the address lookup.
+
 > ⚠️ **Demo notice:** This is a frontend-only project. Payments, orders and complaints are simulated. No real transactions are processed.
 
 ---
@@ -39,9 +43,10 @@ The site is built around one goal: a **clear, predictable path from location to 
 
 ### 📍 Ordering & Location
 - Delivery or pickup selection
+- **📡 Use Current Location**: detects the user's position with the browser Geolocation API, finds their city and area through reverse geocoding, and pre-fills the form
 - **5 cities**: Karachi, Lahore, Islamabad, Rawalpindi, Hyderabad
 - Area and branch selection with addresses
-- Works even when location access is denied
+- Manual selection always works if location is denied or the city is not supported
 
 ### 🍽️ Menu & Discovery
 - **50 menu items** with prices, tags and photos
@@ -96,6 +101,8 @@ Meta tags, canonical URL, `robots.txt`, `sitemap.xml`, custom 404 page, and rich
 | 🧱 | **HTML5** | Semantic structure, ARIA labels |
 | 🎨 | **CSS3** | Section-based styles, CSS variables for theming |
 | ⚡ | **Vanilla JavaScript** | ES Modules, no framework |
+| 📍 | **Geolocation API** | Detects the user's current position (with permission) |
+| 🗺️ | **OpenStreetMap Nominatim** | Reverse geocoding: converts coordinates into city and area |
 | 🔤 | **Google Fonts** | Oswald and DM Sans |
 | 🖼️ | **SVG Sprite** | Icons and food illustrations |
 | ☁️ | **Vercel** | Hosting and deployment |
@@ -192,6 +199,8 @@ export default {
 
 Edit cities, areas and branches in `js/data/locations.js`.
 
+Current location matches the detected city against this list. A city must exist in `locations.js` to be selected automatically.
+
 </details>
 
 <details>
@@ -234,6 +243,7 @@ The site is static, so it deploys to Vercel with no build step.
 This is a front-end demonstration. A production version would need:
 
 - 🗄️ A backend for orders and data persistence
+- 📡 Location lookup relies on a public OpenStreetMap service, which should be replaced with a dedicated geocoding provider at scale
 - 💳 A licensed payment gateway
 - 🔎 Server-rendered item pages for better search indexing
 
